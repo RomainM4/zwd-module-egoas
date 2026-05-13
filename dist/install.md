@@ -1,6 +1,6 @@
-# Installation egoas v0.0.0
+# Installation egoas v0.1.0
 
-Ce document accompagne le zip de release `egoas-v0.0.0.zip`. Pour installer le module dans ton workspace EGOAS.
+Ce document accompagne le zip de release `egoas-v0.1.0.zip`. Pour installer le module dans ton workspace EGOAS.
 
 ## Prérequis
 
@@ -19,7 +19,7 @@ Ce document accompagne le zip de release `egoas-v0.0.0.zip`. Pour installer le m
 
 1. **Extraire le zip** :
    ```bash
-   unzip egoas-v0.0.0.zip -d /tmp/egoas-extract
+   unzip egoas-v0.1.0.zip -d /tmp/egoas-extract
    ```
 
 2. **Copier les skills** dans le `.claude/skills/` du workspace cible :

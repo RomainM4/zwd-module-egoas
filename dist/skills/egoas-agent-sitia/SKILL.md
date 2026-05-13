@@ -131,7 +131,7 @@ resume_hints:
   optional_inputs: [...]
 analyste_summary:   { deliverables_produced: [...], hypotheses_to_validate: [...], open_questions_for_jean: <int>, recommended_combination: <ref> }
 pm_summary:         { decisions_q1_to_qN: {Q1: <décision>}, hypotheses_status: {H1: <validée|partiellement|rejetée>}, deliverables_produced: [...], story_count: <int>, epic_count: <int> }
-architect_summary:  { deliverables_produced: [...], decisions_taken: {...}, curated_decisions_respected: [...], cross_app_impact: {builds_required: [...], builds_unchanged: [...]}, v11_v12_frontier: <description>, open_items_for_romain: [...], recommended_sprint_adjustments: [...] }
+architect_summary:  { deliverables_produced: [...], decisions_taken: {...}, curated_decisions_respected: [...], cross_app_impact: {builds_required: [...], builds_unchanged: [...]}, v11_v12_frontier: <description>, open_items_for_operator: [...], recommended_sprint_adjustments: [...] }
 phase_a_plan: [{agent: egoas-agent-analyste, deliverables: [...]}, ...]
 phase_b_plan: <deferred-pending-operator-decision-after-phase-a | détail>
 phase_c_plan: <deferred-pending-operator-decision-after-phase-a | détail>

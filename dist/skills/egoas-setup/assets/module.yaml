@@ -1,7 +1,7 @@
 name: egoas
 code: egoas
 display_name: "zwd-module-egoas"
-version: "0.0.0"
+version: "0.1.0"
 description: "Module Claude Code spécialisé domaine EGOAS — egoas-agent-sitia orchestratrice complexity-driven 1-5, agents BMad-wrappés (Marie/Jean/Victor/Clara/Pauline), agents domaine (Sitia, Amélie Delphi), workflows portes directes, architecture mémoire zwd-optimisée."
 default_selected: true
 

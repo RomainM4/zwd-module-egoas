@@ -1,4 +1,4 @@
-# module-manifest.yaml — Single Source of Truth (SSoT) du module zwd-module-egoas
+﻿# module-manifest.yaml — Single Source of Truth (SSoT) du module zwd-module-egoas
 # Lu par scripts/sync-from-manifest.py et scripts/bump-version.ps1.
 # Toute variable dupliquée du module est captée ici. Modifier d'abord ce fichier,
 # puis lancer `python scripts/sync-from-manifest.py` pour propager les changements.
@@ -7,7 +7,7 @@ last_updated: '2026-05-13'
 
 module:
   code: egoas
-  version: '0.0.0'
+  version: '0.1.0'
   display_name: zwd-module-egoas
   description: "Module Claude Code spécialisé domaine EGOAS — egoas-agent-sitia orchestratrice complexity-driven 1-5, agents BMad-wrappés (Marie/Jean/Victor/Clara/Pauline), agents domaine (Sitia, Amélie Delphi), workflows portes directes, architecture mémoire zwd-optimisée."
   default_selected: true

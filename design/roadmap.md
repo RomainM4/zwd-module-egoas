@@ -1,37 +1,45 @@
 # Roadmap zwd-module-egoas
 
-Forward-looking. Un item ici est une intention, pas un engagement. Découpage en 4 buckets de priorité.
+Forward-looking horizon planning. **Mutable continu** — éditer librement quand le contexte change.
 
-Cycle : un item passe de **parking-lot** → **later** → **next** → **now** quand sa priorité monte ou que ses dépendances se débloquent. À la livraison, l'item est retiré et apparaît dans `decisions-journal.md` + `CHANGELOG.md`.
+## Now (v0.1.0 livrée)
 
-## Now (en cours, release courante)
+État au tag `v0.1.0` (2026-05-13) :
 
-| ID | Item | Lié à |
+- 20 skills distribués : 6 agents BMad-wrappés (Marie, Jean, Victor, dev, Clara, Pauline) + 2 agents domaine (Sitia refondue, Amélie) + 12 workflows portes directes (setup, help, continue, dev, doc-to-md, document, fix-bug, memory-cure, migrate-v12, refactor, review, roadmap)
+- 1 skill internal (`zwd-module-builder`) — non distribué
+- 4 hooks runtime (svn-commit-guard, memory-tag-validate, memory-cure-reminder, restitution-lint)
+- 6 scripts (build-zip, bump-version, deploy-local, sync-from-manifest, validate-module, install-builder-locally)
+- 14 assets bundle setup (docs templates × 7, CLAUDE.md override, egoas-context.md, hooks/, scripts merge)
+- Manifest SsoT `module-manifest.yaml` + leak_check
+- Conventions DEV-MEMORY-LAYOUT v2 (SKILL-A1, HANDOFF-FORMAT, FEATURE-PIPELINE)
+
+## Next (v0.2.0 — features post-feedback prod v0.1.0)
+
+Items reportés par décisions cadres Phase A (cf. `design/decisions-journal.md` 2026-05-13) :
+
+| Item | Origine | Critère de déclenchement |
 |---|---|---|
-| M1 | Migration egoas-module → zwd-module-egoas (port des 17 skills génériques + ajout architecture mémoire zwd) | feature `migrate-egoas-to-zwd` (cf. `MIGRATION-PROMPT.md` racine) |
+| `egoas-compose` (multi-projet) | D3 SKIP v0.1.0 | Apparition signal cas multi-projet prod ≥ 2 occurrences |
+| Ego-context promotion scoring 3-critères (étape 5 memory-cure) | D5 report v0.2.0 | Propositions `[propose-egoas-context]` récurrentes ≥ 3 cures consécutives |
+| Refonte profonde workflows portes (tailoring EGOAS) | R2 plan MVH | Feedback opérateur signale skill « trop générique » |
+| Hooks EGOAS-spécifiques au-delà des 4 zwd standards | Plan OUT v0.1.0 | Incident prod justifie un compteur P3 |
 
-## Next (release suivante, pré-cadré)
+## Later (horizon v0.x non daté)
 
-| ID | Item | Type | Rationale |
-|---|---|---|---|
-| E1 | Workflow `/egoas-migrate-v12` v2 (port depuis egoas-module + adaptation au pipeline zwd) | feature | Skill legacy egoas spécifique au domaine — à conserver |
+- Migration data mémoire prod `C:\Ego_SVN\_egoas\memory\` vers structure v0.2+ si évolution du layout curated (jamais en patch, toujours en minor)
+- Outillage observabilité : dashboard agrégeant cure-logs + retrieval-misses + staleness sur un workspace
+- Intégration tracker alternative à Redmine (Linear ? GitHub Issues ?) si demande opérateur
 
-## Later (concept à explorer)
+## Parking lot (idées non triées)
 
-| ID | Item | Type | Pré-condition |
-|---|---|---|---|
-| E2 | Hooks runtime egoas-spécifiques (au-delà des 4 hooks zwd standards) | feature | Premier round migration livré |
+- Pattern matching cross-curated avancé (au-delà Levenshtein) — embedding sémantique
+- Mode `--audit-only` pour cure (zero-write, dump diff)
+- Auto-clean `archives/` au-delà d'un seuil dur
+- Helper `/egoas-doctor` pour diagnostiquer un workspace cassé (hooks absents, config dérivée, etc.)
 
-## Parking-lot (idée brute, non cadrée)
+## Hors scope (refus explicites)
 
-| ID | Item | Source |
-|---|---|---|
-| — | — | — |
-
-## Légende des types
-
-- **feature** : nouveau workflow / agent / capability
-- **bugfix-pluggable** : adaptation d'un composant à un nouveau contexte
-- **tooling** : amélioration des outils de dev du module (scripts, validators, builders)
-- **research** : exploration sans commit d'implémentation
-- **refactor** : réorganisation interne sans changement de contrat
+- E2E framework (DUnit, Playwright, Cypress) — refusé R-K5 par Jean + Clara, validation par diff byte-identique + bench chiffré + recette manuelle documentée. Réévaluable si EGOAS migre vers une stack avec infra QA intégrée native.
+- Auto-commit / auto-push depuis agents — toujours opérateur-in-the-loop (D Containment workspace §0-ter).
+- Bypass auto-memory natif Claude Code en silence — toujours via CLAUDE.md workspace override explicite (D `egoas-setup` §2).

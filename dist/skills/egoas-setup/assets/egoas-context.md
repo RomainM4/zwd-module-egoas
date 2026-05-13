@@ -1,6 +1,6 @@
 ﻿---
 title: 'egoas Context — source unique de vérité pour les agents egoas'
-version: '0.0.0'
+version: '0.1.0'
 status: 'stable — release v0.1.0'
 last_updated: '2026-04-30'
 ---

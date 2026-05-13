@@ -1,13 +1,13 @@
 # zwd-module-egoas — release zip
 
-Version : 0.0.0
+Version : 0.1.0
 
 Ce zip contient les **skills déployables** du module egoas. Voir [install.md](install.md) pour la procédure complète d'installation.
 
 ## Contenu
 
 ```
-egoas-v0.0.0.zip
+egoas-v0.1.0.zip
 ├── install.md          Guide d'installation
 ├── README.md           Ce fichier
 └── skills/             skills egoas-* à copier dans <workspace>/.claude/skills/
