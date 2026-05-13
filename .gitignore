@@ -1,0 +1,30 @@
+# Build artifacts
+releases/*.zip
+
+# Local config (never commit)
+.zwd-builder.local.yaml
+.egoas-builder.local.yaml
+_bmad/config.user.yaml
+_bmad/config.user.toml
+
+# Maintainer-only Claude Code skills (not part of the released module)
+.claude/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Python (hooks dev)
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Scratch / work-in-progress
+design/features/*/work/
+
+# BMad output runtime
+_bmad-output/

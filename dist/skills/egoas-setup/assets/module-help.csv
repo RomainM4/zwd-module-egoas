@@ -1,0 +1,15 @@
+module,skill,display-name,menu-code,description,action,args,phase,after,before,required,output-location,outputs
+egoas,egoas-setup,egoas Setup,SE,Installe ou reconfigure le module egoas dans le workspace,setup,,,,,,{project-root}/_egoas,config + structure filesystem
+egoas,egoas-help,egoas Help,HE,Liste les fonctionnalités du module egoas,help,,,,,,,affichage tableau
+egoas,egoas-agent-sitia,Sitia (orchestratrice),SI,Orchestratrice complexity-driven 1-5 — pipeline complet A-B-C,run,<demande>,,,,,{egoas_output_folder},case-brief + livrables pipeline
+egoas,egoas-agent-technicien-delphi,Amélie (technicienne Delphi),TD,"Implémentation Delphi V11/V12, CP1252↔UTF-8, build vert",run,<story>,,,,,{egoas_output_folder},code Delphi + build vert
+egoas,egoas-continue,Reprendre un cas,CO,Reprend un cas egoas via son slug (state.yaml),run,<slug>,,,,,{egoas_output_folder}/{slug},suite du pipeline
+egoas,egoas-dev,Dev nouvelle feature,DV,Pipeline complet pour une feature cadrée (workflow),run,<description>,,,,,{egoas_output_folder},final.md + code
+egoas,egoas-doc-to-md,Convertir doc vers markdown,DM,Convertit un .docx/.pdf/... en markdown via pandoc,run,<path>,,,,,{project-root}/_egoas/docs,markdown structuré
+egoas,egoas-document,Produire/MàJ doc,DC,Produit ou met à jour une doc à destination du LLM,run,<topic>,,,,,{project-root}/_egoas/docs,markdown doc
+egoas,egoas-fix-bug,Fix bug depuis ticket,FB,Corrige un bug depuis un ticket (Redmine ou tracker configurable),run,<url ou #id>,,,,,{egoas_output_folder},final.md + fix
+egoas,egoas-memory-cure,Curer la mémoire,MC,Curation hebdo + rotation archives (vendredi PM),run,,,,,,{project-root}/_egoas,curated + index MàJ + cure-log
+egoas,egoas-migrate-v12,Migration V11→V12,MV,Migration ciblée d'un module EGO V11 vers V12 (fenêtre stable),run,<module>,,,,,{egoas_output_folder},final.md + code migré
+egoas,egoas-refactor,Refactor no-regression,RF,Refactor ciblé sans changement de comportement,run,<scope>,,,,,{egoas_output_folder},final.md + code refactoré
+egoas,egoas-review,Audit qualité,RV,Revue adversariale Clara sur code existant,run,<scope>,,,,,{egoas_output_folder},review-changes.md
+egoas,egoas-roadmap,Roadmap projet,RM,Synchronise _egoas/roadmap.md (zones AUTO depuis state.yaml),run,[--headless|--check-only|--dry-run|--bootstrap],,,,,{project-root}/_egoas/roadmap.md,roadmap.md synchronisé

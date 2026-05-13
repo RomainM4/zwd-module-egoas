@@ -1,0 +1,85 @@
+# module-manifest.yaml — Single Source of Truth (SSoT) du module zwd-module-egoas
+# Lu par scripts/sync-from-manifest.py et scripts/bump-version.ps1.
+# Toute variable dupliquée du module est captée ici. Modifier d'abord ce fichier,
+# puis lancer `python scripts/sync-from-manifest.py` pour propager les changements.
+schema_version: 1
+last_updated: '2026-05-13'
+
+module:
+  code: egoas
+  version: '0.0.0'
+  display_name: zwd-module-egoas
+  description: "Module Claude Code spécialisé domaine EGOAS — egoas-agent-sitia orchestratrice complexity-driven 1-5, agents BMad-wrappés (Marie/Jean/Victor/Clara/Pauline), agents domaine (Sitia, Amélie Delphi), workflows portes directes, architecture mémoire zwd-optimisée."
+  default_selected: true
+  github_repo: 'RomainM4/zwd-module-egoas'
+
+skills:
+  # 6 agents wrappés BMad — invocables via Skill tool, pas dans module-help.csv
+  agents:
+    - { code: egoas-agent-analyste,    parent_bmad: bmad-agent-analyst,     role: 'Marie — Phase A first-discovery + case-brief.md' }
+    - { code: egoas-agent-pm,          parent_bmad: bmad-agent-pm,          role: 'Jean — Phase A planning + scope guard + PRD.md + epics/stories' }
+    - { code: egoas-agent-architecte,  parent_bmad: bmad-agent-architect,   role: 'Victor — Phase A architecture + architecture.md (V11/V12 boundary, _UnitSource cross-app)' }
+    - { code: egoas-agent-dev,         parent_bmad: bmad-agent-dev,         role: 'Phase B implementation générique + build vert' }
+    - { code: egoas-agent-recetteur,   parent_bmad: bmad-agent-dev,         role: 'Clara — Phase C QA review adversarial 3 couches + 6 axes compliance' }
+    - { code: egoas-agent-archiviste,  parent_bmad: bmad-agent-tech-writer, role: 'Pauline — Phase C final.md + journal entry + retrospective' }
+
+  # 14 workflows portes directes — exposés dans module-help.csv
+  # Incluent : 12 workflows standards + 2 agents domaine triggables directement (sitia orchestratrice D2 + technicien-delphi)
+  workflows:
+    - { code: egoas-setup,                    display_name: 'egoas Setup',                  menu: SE, description: 'Installe ou reconfigure le module egoas dans le workspace',     action: setup, args: '',                  output_location: '{project-root}/_egoas', outputs: 'config + structure filesystem' }
+    - { code: egoas-help,                     display_name: 'egoas Help',                   menu: HE, description: 'Liste les fonctionnalités du module egoas',                     action: help,  args: '',                  output_location: '',                       outputs: 'affichage tableau' }
+    - { code: egoas-agent-sitia,              display_name: 'Sitia (orchestratrice)',       menu: SI, description: 'Orchestratrice complexity-driven 1-5 — pipeline complet A-B-C', action: run,   args: '<demande>',         output_location: '{egoas_output_folder}',  outputs: 'case-brief + livrables pipeline' }
+    - { code: egoas-agent-technicien-delphi,  display_name: 'Amélie (technicienne Delphi)', menu: TD, description: 'Implémentation Delphi V11/V12, CP1252↔UTF-8, build vert',         action: run,   args: '<story>',           output_location: '{egoas_output_folder}',  outputs: 'code Delphi + build vert' }
+    - { code: egoas-continue,                 display_name: 'Reprendre un cas',             menu: CO, description: 'Reprend un cas egoas via son slug (state.yaml)',                  action: run,   args: '<slug>',            output_location: '{egoas_output_folder}/{slug}', outputs: 'suite du pipeline' }
+    - { code: egoas-dev,                      display_name: 'Dev nouvelle feature',         menu: DV, description: 'Pipeline complet pour une feature cadrée (workflow)',            action: run,   args: '<description>',     output_location: '{egoas_output_folder}',  outputs: 'final.md + code' }
+    - { code: egoas-doc-to-md,                display_name: 'Convertir doc vers markdown',  menu: DM, description: 'Convertit un .docx/.pdf/... en markdown via pandoc',              action: run,   args: '<path>',            output_location: '{project-root}/_egoas/docs', outputs: 'markdown structuré' }
+    - { code: egoas-document,                 display_name: 'Produire/MàJ doc',             menu: DC, description: 'Produit ou met à jour une doc à destination du LLM',              action: run,   args: '<topic>',           output_location: '{project-root}/_egoas/docs', outputs: 'markdown doc' }
+    - { code: egoas-fix-bug,                  display_name: 'Fix bug depuis ticket',        menu: FB, description: 'Corrige un bug depuis un ticket (Redmine ou tracker configurable)', action: run, args: '<url ou #id>',     output_location: '{egoas_output_folder}',  outputs: 'final.md + fix' }
+    - { code: egoas-memory-cure,              display_name: 'Curer la mémoire',             menu: MC, description: 'Curation hebdo + rotation archives (vendredi PM)',                action: run,   args: '',                  output_location: '{project-root}/_egoas', outputs: 'curated + index MàJ + cure-log' }
+    - { code: egoas-migrate-v12,              display_name: 'Migration V11→V12',            menu: MV, description: 'Migration ciblée d''un module EGO V11 vers V12 (fenêtre stable)',  action: run,   args: '<module>',          output_location: '{egoas_output_folder}',  outputs: 'final.md + code migré' }
+    - { code: egoas-refactor,                 display_name: 'Refactor no-regression',       menu: RF, description: 'Refactor ciblé sans changement de comportement',                  action: run,   args: '<scope>',           output_location: '{egoas_output_folder}',  outputs: 'final.md + code refactoré' }
+    - { code: egoas-review,                   display_name: 'Audit qualité',                menu: RV, description: 'Revue adversariale Clara sur code existant',                      action: run,   args: '<scope>',           output_location: '{egoas_output_folder}',  outputs: 'review-changes.md' }
+    - { code: egoas-roadmap,                  display_name: 'Roadmap projet',               menu: RM, description: 'Synchronise _egoas/roadmap.md (zones AUTO depuis state.yaml)',    action: run,   args: '[--headless|--check-only|--dry-run|--bootstrap]', output_location: '{project-root}/_egoas/roadmap.md', outputs: 'roadmap.md synchronisé' }
+
+  # Skills internes au repo, exclus du zip et des workspaces
+  internal:
+    - zwd-module-builder
+
+# 4 hooks runtime — génèrent settings.template.json
+hooks:
+  - { event: PreToolUse,    matcher: 'Bash',       script_relpath: 'pre-tool-use/svn-commit-guard.py',      type: bloquant,    rule_short: 'SVN commit interdit (cf. egoas-context.md §5)' }
+  - { event: PreToolUse,    matcher: 'Write|Edit', script_relpath: 'pre-tool-use/memory-tag-validate.py',   type: warn,        rule_short: 'Tags malformés dans daily/*.md' }
+  - { event: Stop,          matcher: '*',          script_relpath: 'stop/restitution-lint.py',              type: warn,        rule_short: 'Restitution opérateur §R.1 / §R.3 / §R.4 / §AP' }
+  - { event: SessionStart,  matcher: '*',          script_relpath: 'session-start/memory-cure-reminder.py', type: suggestif,   rule_short: 'Memory hygiene — dette propose-curated' }
+
+# 4 catégories curated (mémoire workspace) — alignées sur production C:\Ego_SVN
+curated_types:
+  - decisions
+  - idioms
+  - bugfixes
+  - user-preferences
+
+# 9 variables config (propagées vers module.yaml du module)
+config_variables:
+  - { name: egoas_output_folder,                   prompt: 'Dossier de sortie des cas (livrables par invocation)',                            default: '{project-root}/_egoas/egoas-court', user_setting: false }
+  - { name: egoas_memory_folder,                   prompt: 'Dossier de mémoire partagée (index + daily + curated)',                          default: '{project-root}/_egoas/memory',     user_setting: false }
+  - { name: egoas_verbosity,                       prompt: 'Niveau de verbosité (beginner = explications détaillées ; advanced = concis)',   default: 'beginner', user_setting: true,  values: [beginner, advanced] }
+  - { name: complexity_auto_elicitation_threshold, prompt: 'À partir de quelle complexité déclencher bmad-advanced-elicitation (1-5)',       default: 4,          user_setting: false }
+  - { name: memory_cure_day,                       prompt: 'Jour de la semaine pour le rappel memory-cure',                                   default: 'friday',   user_setting: false, values: [monday, tuesday, wednesday, thursday, friday, saturday, sunday] }
+  - { name: egoas_context_budget_tokens,           prompt: 'Budget de contexte en tokens (800000 pour Opus 1M, 200000 pour Sonnet 256k, 150000 pour Haiku 200k)', default: 800000, user_setting: true }
+  - { name: egoas_archive_policy,                  prompt: 'Stratégie de rotation des archives (never / monthly / by_age_days / manual)',    default: 'by_age_days', user_setting: true, values: [never, monthly, by_age_days, manual] }
+  - { name: egoas_archive_age_days,                prompt: 'Âge (jours) au-delà duquel un cas clos est candidat à l''archivage',              default: 60,         user_setting: true }
+  - { name: egoas_archive_action,                  prompt: 'Mode de déplacement lors de la rotation (auto / suggest)',                        default: 'suggest',  user_setting: true, values: [auto, suggest] }
+
+# Anti-fuite : patterns interdits dans dist/, sauf occurrence dans whitelist
+leak_check:
+  patterns:
+    - 'Romain'
+    - 'r\.molle'
+    - 'rorororopo'
+  whitelist:
+    - 'RomainM4/zwd-module-egoas'
+    - 'github\.com/RomainM4'
+
+build:
+  zip_name_template: 'egoas-v{version}.zip'

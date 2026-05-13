@@ -1,0 +1,46 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{python} \"$CLAUDE_PROJECT_DIR/_egoas/hooks/pre-tool-use/svn-commit-guard.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{python} \"$CLAUDE_PROJECT_DIR/_egoas/hooks/pre-tool-use/memory-tag-validate.py\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{python} \"$CLAUDE_PROJECT_DIR/_egoas/hooks/stop/restitution-lint.py\""
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{python} \"$CLAUDE_PROJECT_DIR/_egoas/hooks/session-start/memory-cure-reminder.py\""
+          }
+        ]
+      }
+    ]
+  }
+}
